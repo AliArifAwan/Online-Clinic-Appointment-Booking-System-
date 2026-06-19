@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Clinic Appointment Booking System</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="navbar">
+      <div class="logo">🏥 HealthCare+</div>
+
+      <nav>
+        <ul class="nav-links">
+          <li>
+            <button class="nav-btn active" data-view="patient">Patient</button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-view="doctor">Doctor</button>
+          </li>
+
+          <li>
+            <button class="nav-btn" data-view="admin">Admin</button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero fade-in">
+      <div class="hero-content">
+        <h1>Modern Online Clinic Appointment System</h1>
+
+        <p>
+          Book appointments instantly, manage schedules efficiently, and
+          streamline healthcare administration.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================
+         MAIN CONTAINER
+    ========================== -->
+
+    <main class="container">
+      <!-- =====================
+             PATIENT VIEW
+        ====================== -->
+
+      <section id="patient-view" class="view-section">
+        <div class="section-header">
+          <h2>Patient Dashboard</h2>
+          <p>Find specialists and book appointments.</p>
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="filter-container">
+          <label for="specializationFilter"> Filter by Specialization </label>
+
+          <select id="specializationFilter">
+            <option value="All">All Specialists</option>
+
+            <option value="Cardiologist">Cardiologist</option>
+
+            <option value="Dermatologist">Dermatologist</option>
+
+            <option value="Pediatrician">Pediatrician</option>
+
+            <option value="Neurologist">Neurologist</option>
+          </select>
+        </div>
+
+        <!-- DOCTOR CARDS -->
+
+        <div id="doctorList" class="doctor-grid"></div>
+
+        <!-- HISTORY -->
+
+        <div class="history-section">
+          <h3>Appointment History</h3>
+
+          <div id="appointmentHistory" class="history-list"></div>
+        </div>
+      </section>
+
+      <!-- =====================
+             DOCTOR VIEW
+        ====================== -->
+
+      <section id="doctor-view" class="view-section hidden">
+        <div class="section-header">
+          <h2>Doctor Dashboard</h2>
+
+          <p>Manage your upcoming appointments.</p>
+        </div>
+
+        <div class="doctor-select-area">
+          <label for="doctorSelector"> Select Doctor </label>
+
+          <select id="doctorSelector"></select>
+        </div>
+
+        <div id="doctorSchedule" class="schedule-grid"></div>
+      </section>
+
+      <!-- =====================
+             ADMIN VIEW
+        ====================== -->
+
+      <section id="admin-view" class="view-section hidden">
+        <div class="section-header">
+          <h2>Admin Control Panel</h2>
+
+          <p>Approve or cancel appointments.</p>
+        </div>
+
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Time Slot</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="adminAppointments"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+         BOOKING MODAL
+    ========================== -->
+
+    <div id="bookingModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Book Appointment</h2>
+
+          <button id="closeModal" class="close-btn">✖</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-group">
+            <label> Patient Name </label>
+
+            <input
+              type="text"
+              id="patientName"
+              placeholder="Enter patient name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label> Doctor </label>
+
+            <input type="text" id="doctorName" readonly />
+          </div>
+
+          <div class="form-group">
+            <label> Available Time Slots </label>
+
+            <select id="slotSelector"></select>
+          </div>
+
+          <button id="confirmBooking" class="primary-btn">
+            Confirm Appointment
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================
+         LOADING OVERLAY
+    ========================== -->
+
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="loader"></div>
+    </div>
+
+    <!-- =========================
+         TOAST NOTIFICATION
+    ========================== -->
+
+    <div id="toast" class="toast">Appointment Booked Successfully</div>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+      <p>© 2026 HealthCare+ Clinic Appointment Booking System</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
